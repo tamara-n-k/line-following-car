@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1090" font-family="Helvetica, Arial, sans-serif">
+<rect width="1500" height="1090" fill="#fff"/>
+<text x="750" y="40" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Carrito seguidor de línea – Esquema de la PCB</text>
+<text x="750" y="64" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">ESP32 DevKit 38p + TB6612FNG + Pololu QTR-8RC (HY-S301) + Módulo de inicio Ja-Bots + Buck LM2596  ·  conexiones según schematic.jpeg (PCB tal como está)</text>
+<rect x="70" y="170" width="230" height="520" rx="10" fill="#e8f4ea" stroke="#333" stroke-width="2"/>
+<text x="185.0" y="196" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">Pololu QTR-8RC</text>
+<text x="185.0" y="214" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">U3 · HY-S301</text>
+<circle cx="300" cy="250" r="4" fill="#333"/>
+<text x="290" y="254" font-size="12" text-anchor="end" font-weight="normal" fill="#222">VCC</text>
+<circle cx="300" cy="290" r="4" fill="#333"/>
+<text x="290" y="294" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GND</text>
+<circle cx="300" cy="330" r="4" fill="#333"/>
+<text x="290" y="334" font-size="12" text-anchor="end" font-weight="normal" fill="#222">1</text>
+<circle cx="300" cy="370" r="4" fill="#333"/>
+<text x="290" y="374" font-size="12" text-anchor="end" font-weight="normal" fill="#222">2</text>
+<circle cx="300" cy="410" r="4" fill="#333"/>
+<text x="290" y="414" font-size="12" text-anchor="end" font-weight="normal" fill="#222">3</text>
+<circle cx="300" cy="450" r="4" fill="#333"/>
+<text x="290" y="454" font-size="12" text-anchor="end" font-weight="normal" fill="#222">4</text>
+<circle cx="300" cy="490" r="4" fill="#333"/>
+<text x="290" y="494" font-size="12" text-anchor="end" font-weight="normal" fill="#222">5</text>
+<circle cx="300" cy="530" r="4" fill="#333"/>
+<text x="290" y="534" font-size="12" text-anchor="end" font-weight="normal" fill="#222">6</text>
+<circle cx="300" cy="570" r="4" fill="#333"/>
+<text x="290" y="574" font-size="12" text-anchor="end" font-weight="normal" fill="#222">7</text>
+<circle cx="300" cy="610" r="4" fill="#333"/>
+<text x="290" y="614" font-size="12" text-anchor="end" font-weight="normal" fill="#222">8</text>
+<circle cx="300" cy="650" r="4" fill="#333"/>
+<text x="290" y="654" font-size="12" text-anchor="end" font-weight="normal" fill="#222">IR (LEDON)</text>
+<text x="90" y="334" font-size="11" text-anchor="start" font-weight="normal" fill="#555">S1 (izq.)</text>
+<text x="90" y="614" font-size="11" text-anchor="start" font-weight="normal" fill="#555">S8 (der.)</text>
+<rect x="560" y="120" width="260" height="760" rx="10" fill="#e8eef9" stroke="#333" stroke-width="2"/>
+<text x="690.0" y="146" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">ESP32 DevKit</text>
+<text x="690.0" y="164" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">ESP32-WROOM / DevKitC 38p</text>
+<rect x="662" y="104" width="56" height="20" rx="3" fill="#bbb" stroke="#333"/>
+<text x="690" y="118" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">USB</text>
+<circle cx="560" cy="250" r="4" fill="#333"/>
+<text x="570" y="254" font-size="12" text-anchor="start" font-weight="normal" fill="#222">5V / VIN (19)</text>
+<circle cx="560" cy="290" r="4" fill="#333"/>
+<text x="570" y="294" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GND (38)</text>
+<circle cx="560" cy="330" r="4" fill="#333"/>
+<text x="570" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#222">EN + VP(36) + VN(39)</text>
+<circle cx="560" cy="370" r="4" fill="#333"/>
+<text x="570" y="374" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO34 (5)</text>
+<circle cx="560" cy="410" r="4" fill="#333"/>
+<text x="570" y="414" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO35 (6)</text>
+<circle cx="560" cy="450" r="4" fill="#333"/>
+<text x="570" y="454" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO32 (7)</text>
+<circle cx="560" cy="490" r="4" fill="#333"/>
+<text x="570" y="494" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO33 (8)</text>
+<circle cx="560" cy="530" r="4" fill="#333"/>
+<text x="570" y="534" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO25 (9)</text>
+<circle cx="560" cy="570" r="4" fill="#333"/>
+<text x="570" y="574" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO26 (10)</text>
+<circle cx="560" cy="610" r="4" fill="#333"/>
+<text x="570" y="614" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO27 (11)</text>
+<circle cx="560" cy="770" r="4" fill="#333"/>
+<text x="570" y="774" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO14 (12)</text>
+<circle cx="560" cy="810" r="4" fill="#333"/>
+<text x="570" y="814" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GPIO12 (13)</text>
+<text x="570" y="690" font-size="10" text-anchor="start" font-weight="normal" fill="#888">GND 14 / GND 32: sin conectar</text>
+<text x="570" y="706" font-size="10" text-anchor="start" font-weight="normal" fill="#c1121f">pines 2-3-4 unidos entre sí</text>
+<path d="M300,250 L560,250" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="430" y="244" font-size="11" text-anchor="middle" font-weight="normal" fill="#d62828">5 V (OUT+ buck)</text>
+<path d="M300,290 L340,290 L340,300" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="346" y="308" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GND (red GND)</text>
+<path d="M300,330 L560,330" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,370 L560,370" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,410 L560,410" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,450 L560,450" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,490 L560,490" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,530 L560,530" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,570 L560,570" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,610 L560,610" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300,650 L350,650" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="356" y="654" font-size="11" text-anchor="start" font-weight="normal" fill="#888">sin conectar</text>
+<circle cx="450" cy="330" r="10" fill="#c1121f"/>
+<text x="450" y="334" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">1</text>
+<circle cx="450" cy="370" r="10" fill="#c1121f"/>
+<text x="450" y="374" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<circle cx="450" cy="410" r="10" fill="#c1121f"/>
+<text x="450" y="414" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<path d="M560,290 L520,290 L520,120 L470,120" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="464" y="124" font-size="11" text-anchor="end" font-weight="normal" fill="#222">OUT− buck (vía pin CMD)</text>
+<circle cx="520" cy="200" r="10" fill="#c1121f"/>
+<text x="520" y="204" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">4</text>
+<rect x="70" y="730" width="230" height="150" rx="10" fill="#e0f4f4" stroke="#333" stroke-width="2"/>
+<text x="185.0" y="756" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">Módulo de inicio</text>
+<text x="185.0" y="774" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">U4 · Ja-Bots</text>
+<circle cx="300" cy="770" r="4" fill="#333"/>
+<text x="290" y="774" font-size="12" text-anchor="end" font-weight="normal" fill="#222">START</text>
+<circle cx="300" cy="810" r="4" fill="#333"/>
+<text x="290" y="814" font-size="12" text-anchor="end" font-weight="normal" fill="#222">STOP</text>
+<circle cx="70" cy="800" r="4" fill="#333"/>
+<text x="80" y="804" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="80" y="804" font-size="12" text-anchor="start" font-weight="normal" fill="#222">VCC</text>
+<circle cx="70" cy="840" r="4" fill="#333"/>
+<text x="80" y="844" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="80" y="844" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GND</text>
+<path d="M70,800 L40,800" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="36" y="794" font-size="11" text-anchor="end" font-weight="normal" fill="#d62828">5 V</text>
+<path d="M70,840 L40,840 L40,860" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="36" y="876" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GND</text>
+<path d="M300,770 L560,770" fill="none" stroke="#0a9396" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="430" y="764" font-size="10" text-anchor="middle" font-weight="normal" fill="#0a9396">Start</text>
+<path d="M300,810 L560,810" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="430" y="804" font-size="10" text-anchor="middle" font-weight="normal" fill="#c1121f">Stop</text>
+<circle cx="470" cy="770" r="10" fill="#c1121f"/>
+<text x="470" y="774" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">3</text>
+<circle cx="470" cy="810" r="10" fill="#c1121f"/>
+<text x="470" y="814" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">3</text>
+<rect x="1000" y="170" width="220" height="400" rx="10" fill="#fbeee0" stroke="#333" stroke-width="2"/>
+<text x="1110.0" y="220" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">TB6612FNG</text>
+<text x="1110.0" y="238" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">U5 · puente H</text>
+<circle cx="820" cy="250" r="4" fill="#333"/>
+<text x="810" y="254" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO18 (30)</text>
+<circle cx="1000" cy="250" r="4" fill="#333"/>
+<text x="1010" y="254" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PWMA</text>
+<path d="M820,250 L1000,250" fill="none" stroke="#8e44ad" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="290" r="4" fill="#333"/>
+<text x="810" y="294" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO16 (27)</text>
+<circle cx="1000" cy="290" r="4" fill="#333"/>
+<text x="1010" y="294" font-size="12" text-anchor="start" font-weight="normal" fill="#222">AIN1</text>
+<path d="M820,290 L1000,290" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="330" r="4" fill="#333"/>
+<text x="810" y="334" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO17 (28)</text>
+<circle cx="1000" cy="330" r="4" fill="#333"/>
+<text x="1010" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#222">AIN2</text>
+<path d="M820,330 L1000,330" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="370" r="4" fill="#333"/>
+<text x="810" y="374" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO23 (37)</text>
+<circle cx="1000" cy="370" r="4" fill="#333"/>
+<text x="1010" y="374" font-size="12" text-anchor="start" font-weight="normal" fill="#222">STBY</text>
+<path d="M820,370 L1000,370" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="410" r="4" fill="#333"/>
+<text x="810" y="414" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO21 (33)</text>
+<circle cx="1000" cy="410" r="4" fill="#333"/>
+<text x="1010" y="414" font-size="12" text-anchor="start" font-weight="normal" fill="#222">BIN1</text>
+<path d="M820,410 L1000,410" fill="none" stroke="#1e5bd6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="450" r="4" fill="#333"/>
+<text x="810" y="454" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO22 (36)</text>
+<circle cx="1000" cy="450" r="4" fill="#333"/>
+<text x="1010" y="454" font-size="12" text-anchor="start" font-weight="normal" fill="#222">BIN2</text>
+<path d="M820,450 L1000,450" fill="none" stroke="#1e5bd6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="490" r="4" fill="#333"/>
+<text x="810" y="494" font-size="12" text-anchor="end" font-weight="normal" fill="#222">GPIO19 (31)</text>
+<circle cx="1000" cy="490" r="4" fill="#333"/>
+<text x="1010" y="494" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PWMB</text>
+<path d="M820,490 L1000,490" fill="none" stroke="#8e44ad" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="910" y="244" font-size="10" text-anchor="middle" font-weight="normal" fill="#8e44ad">PWM</text>
+<text x="910" y="484" font-size="10" text-anchor="middle" font-weight="normal" fill="#8e44ad">PWM</text>
+<text x="910" y="364" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">STBY (HIGH = activo)</text>
+<circle cx="1000" cy="540" r="4" fill="#333"/>
+<text x="1010" y="544" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GND (3, 8, 9)</text>
+<path d="M1000,540 L960,540 L960,560" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="954" y="576" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GND (red GND)</text>
+<circle cx="1050" cy="170" r="4" fill="#333"/>
+<text x="1050" y="192" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">VM</text>
+<circle cx="1110" cy="170" r="4" fill="#333"/>
+<text x="1110" y="192" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">VCC</text>
+<circle cx="1170" cy="170" r="4" fill="#333"/>
+<text x="1170" y="192" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">GND</text>
+<circle cx="1220" cy="250" r="4" fill="#333"/>
+<text x="1210" y="254" font-size="12" text-anchor="end" font-weight="normal" fill="#222">AO1</text>
+<circle cx="1220" cy="290" r="4" fill="#333"/>
+<text x="1210" y="294" font-size="12" text-anchor="end" font-weight="normal" fill="#222">AO2</text>
+<circle cx="1220" cy="410" r="4" fill="#333"/>
+<text x="1210" y="414" font-size="12" text-anchor="end" font-weight="normal" fill="#222">BO1</text>
+<circle cx="1220" cy="450" r="4" fill="#333"/>
+<text x="1210" y="454" font-size="12" text-anchor="end" font-weight="normal" fill="#222">BO2</text>
+<circle cx="1380" cy="270" r="42" fill="#eee" stroke="#333" stroke-width="2"/>
+<text x="1380" y="276" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">M</text>
+<text x="1380" y="334" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Motor A (P4)</text>
+<text x="1380" y="350" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">AIN1/AIN2 + PWMA</text>
+<circle cx="1380" cy="480" r="42" fill="#eee" stroke="#333" stroke-width="2"/>
+<text x="1380" y="486" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">M</text>
+<text x="1380" y="544" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Motor B (P5)</text>
+<text x="1380" y="560" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">BIN1/BIN2 + PWMB</text>
+<path d="M1220,250 L1290,250 L1290,256 L1340,256" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1220,290 L1302,290 L1302,284 L1340,284" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1220,410 L1302,410 L1302,466 L1340,466" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1220,450 L1290,450 L1290,494 L1340,494" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1250" y="90" width="170" height="56" rx="6" fill="#fff6d6" stroke="#333" stroke-width="2"/>
+<text x="1335" y="114" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Batería (P6)</text>
+<text x="1335" y="132" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">7–12 V</text>
+<text x="1236" y="98" font-size="14" text-anchor="start" font-weight="bold" fill="#d62828">+</text>
+<text x="1236" y="126" font-size="14" text-anchor="start" font-weight="bold" fill="#222">−</text>
+<path d="M1250,102 L1050,102 L1050,170" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1110,170 L1110,150" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1110" y="146" font-size="11" text-anchor="middle" font-weight="normal" fill="#d62828">5 V</text>
+<path d="M1170,170 L1170,150" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1176" y="158" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GND</text>
+<rect x="1000" y="620" width="220" height="150" rx="10" fill="#fdf2f2" stroke="#333" stroke-width="2"/>
+<text x="1110.0" y="646" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">Buck LM2596</text>
+<text x="1110.0" y="664" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">U1 · ajustado a 5 V</text>
+<circle cx="1000" cy="690" r="4" fill="#333"/>
+<text x="1010" y="694" font-size="12" text-anchor="start" font-weight="normal" fill="#222">IN+</text>
+<circle cx="1000" cy="730" r="4" fill="#333"/>
+<text x="1010" y="734" font-size="12" text-anchor="start" font-weight="normal" fill="#222">IN−</text>
+<circle cx="1220" cy="690" r="4" fill="#333"/>
+<text x="1210" y="694" font-size="12" text-anchor="end" font-weight="normal" fill="#222">OUT+</text>
+<circle cx="1220" cy="730" r="4" fill="#333"/>
+<text x="1210" y="734" font-size="12" text-anchor="end" font-weight="normal" fill="#222">OUT−</text>
+<path d="M1000,690 L960,690 L960,620 L940,620" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="934" y="628" font-size="11" text-anchor="end" font-weight="normal" fill="#d62828">Batería + (P6.1)  = VM</text>
+<path d="M1000,730 L940,730" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="934" y="738" font-size="11" text-anchor="end" font-weight="normal" fill="#222">Batería − (P6.2)</text>
+<path d="M1220,690 L1300,690" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1306" y="698" font-size="11" text-anchor="start" font-weight="normal" fill="#d62828">5 V → ESP32 5V, QTR VCC,</text>
+<text x="1306" y="712" font-size="11" text-anchor="start" font-weight="normal" fill="#d62828">módulo VCC, TB6612 VCC</text>
+<path d="M1220,730 L1300,730" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1306" y="748" font-size="11" text-anchor="start" font-weight="normal" fill="#222">OUT− → solo ESP32 GND (38)</text>
+<circle cx="1260" cy="715" r="10" fill="#c1121f"/>
+<text x="1260" y="719" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">5</text>
+<circle cx="1260" cy="760" r="10" fill="#c1121f"/>
+<text x="1260" y="764" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">4</text>
+<text x="70" y="920" font-size="15" text-anchor="start" font-weight="bold" fill="#c1121f">Problemas de la PCB (números rojos en el dibujo)</text>
+<text x="70" y="946" font-size="12" text-anchor="start" font-weight="normal" fill="#222">1  S1 va al pin EN, que en la PCB está unido a VP (GPIO36) y VN (GPIO39). EN es el reset: si el sensor lo baja, el ESP32 se reinicia. 36/39 son solo entrada.</text>
+<text x="70" y="966" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2  S2 → GPIO34 y S3 → GPIO35 son solo entrada: no pueden cargar el condensador del QTR-8RC ("pin can only be input"). Hay que llevarlos a pines E/S libres.</text>
+<text x="70" y="986" font-size="12" text-anchor="start" font-weight="normal" fill="#222">3  STOP → GPIO12 (pin de arranque: HIGH al encender = bucle de reinicio). START → GPIO14. El módulo saca ~5 V: poner divisor 10k/20k a 3.3 V.</text>
+<text x="70" y="1006" font-size="12" text-anchor="start" font-weight="normal" fill="#222">4  Tierras separadas: GND 38 del ESP32 solo va al OUT− del buck (traza por el pin CMD); GND 14/32 sin conectar; QTR, módulo y TB6612 van al</text>
+<text x="70" y="1026" font-size="12" text-anchor="start" font-weight="normal" fill="#222">     símbolo GND; la batería − solo llega al IN− del buck. Unir todas las tierras (ya se puenteó con cables).</text>
+<text x="70" y="1046" font-size="12" text-anchor="start" font-weight="normal" fill="#222">5  OUT+ del buck va directo al pin 5V del ESP32: con USB conectado se alimenta el buck al revés. Desconectar la batería o poner un diodo al usar USB.</text>
+<text x="70" y="1066" font-size="12" text-anchor="start" font-weight="normal" fill="#555">TB6612: VM = batería, VCC = 5 V del buck. STBY (GPIO23) debe estar en HIGH para que giren los motores.</text>
+</svg>
