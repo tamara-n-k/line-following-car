@@ -4,7 +4,7 @@ from time import sleep_ms, ticks_ms, ticks_diff
 # ==========================================
 # CARRITO SEGUIDOR DE LÍNEA CON PID  ·  HY-S301 + TB6612FNG
 # ==========================================
-# Pines según la PCB (schematic.jpeg / carrito_esquema.svg).
+# Pines según la PCB (docs/schematic.jpeg / docs/carrito_esquema.svg).
 #
 # Se calcula la POSICIÓN de la línea (0 ... 7000) y un PID corrige la
 # diferencia de velocidad entre las ruedas:

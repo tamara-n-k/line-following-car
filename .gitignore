@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Material del curso (PDFs de la universidad, no se publican)
+docs/curso/
+
+# Captura accidental de ImageMagick (`import mip` ejecutado en la terminal)
+/mip
+
+# Sistema / editor
+.DS_Store
+*.swp
