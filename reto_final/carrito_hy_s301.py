@@ -111,7 +111,14 @@ VEL_BUSQUEDA = 45   # giro sobre sí mismo cuando se pierde la línea
 
 CENTRO = (N - 1) * 1000 // 2   # 2500 con 6 sensores
 
-CENTRO = (N - 1) * 1000 // 2   # 3500 con 8 sensores
+# Caja negra: guarda en RAM las últimas muestras de la carrera y, al parar
+# (STOP del mando o Ctrl-C), las escribe en el ESP32 como CSV.
+# Descargar después con:  mpremote cp :registro.csv .
+# Cada carrera sobrescribe el archivo anterior.
+REGISTRO = True
+REG_CADA = 2           # 1 muestra cada 2 lazos = cada 20 ms
+REG_MUESTRAS = 1000    # 1000 * 20 ms = los últimos 20 s
+REG_ARCHIVO = "registro.csv"
 
 # ==========================================
 # 5. LECTURA DEL SENSOR
@@ -234,6 +241,47 @@ class PID:
         self.error_prev = error
         return self.kp * error + self.ki * self.integral + self.kd * derivada
 
+class Registro:
+    """Buffer circular en RAM: t, s1..s8, pos, linea, izq, der por fila."""
+    CAMPOS = N + 5
+
+    def __init__(self, n):
+        self.n = n
+        # 'h' = 2 bytes por valor; el bytearray se copia como bytes crudos
+        self.datos = array('h', bytearray(2 * n * self.CAMPOS))   # todo a 0
+        self.i = 0          # siguiente fila a escribir
+        self.total = 0      # filas escritas en total
+        self.t0 = ticks_ms()
+
+    def guardar(self, lecturas, pos, linea, izq, der):
+        d = self.datos
+        k = self.i * self.CAMPOS
+        d[k] = min(ticks_diff(ticks_ms(), self.t0) // 10, 32767)  # en 10 ms
+        for j in range(N):
+            d[k + 1 + j] = lecturas[j]
+        d[k + N + 1] = pos
+        d[k + N + 2] = 1 if linea else 0
+        d[k + N + 3] = int(izq)
+        d[k + N + 4] = int(der)
+        self.i = (self.i + 1) % self.n
+        self.total += 1
+
+    def escribir(self, nombre):
+        filas = min(self.total, self.n)
+        inicio = self.i if self.total > self.n else 0
+        with open(nombre, "w") as f:
+            f.write("t_ms,%s,pos,linea,izq,der\n"
+                    % ",".join("s%d" % (j + 1) for j in range(N)))
+            for r in range(filas):
+                k = ((inicio + r) % self.n) * self.CAMPOS
+                fila = self.datos[k:k + self.CAMPOS]
+                f.write("%d,%s\n" % (fila[0] * 10,
+                                     ",".join(str(x) for x in fila[1:])))
+        print("Registro: %d muestras guardadas en %s" % (filas, nombre))
+
+
+registro = None
+
 # ==========================================
 # 8. ARRANQUE Y PARADA
 # ==========================================
@@ -279,8 +327,13 @@ def debe_parar():
 # 9. PROGRAMA PRINCIPAL
 # ==========================================
 def correr():
+    global registro
     pid = PID(KP, KI, KD, INTEGRAL_MAX)
+    if REGISTRO:
+        registro = Registro(REG_MUESTRAS)   # reservar la RAM antes de correr
     esperar_inicio()
+    if registro:
+        registro.t0 = ticks_ms()
     stby.value(1)
     contador = 0
     izq = der = 0
@@ -322,8 +375,11 @@ def correr():
 
         mover(izq, der)
 
-        # Imprimir solo de vez en cuando para no frenar el lazo
         contador += 1
+        if registro and contador % REG_CADA == 0:
+            registro.guardar(lecturas, posicion, hay_linea, izq, der)
+
+        # Imprimir solo de vez en cuando para no frenar el lazo
         if contador % 20 == 0:
             print("pos:", posicion, "linea:", hay_linea,
                   "izq: %d der: %d" % (izq, der))
@@ -341,3 +397,5 @@ try:
         correr()
 finally:
     parar()
+    if registro and registro.total:
+        registro.escribir(REG_ARCHIVO)
