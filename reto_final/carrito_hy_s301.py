@@ -67,15 +67,23 @@ VELOCIDAD = 0.6               # factor global de pruebas (1.0 = máxima)
 PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
 
 # ==========================================
-# 3. MÓDULO DE INICIO (opcional)
+# 3. MÓDULO DE INICIO (mando IR)
 # ==========================================
-# Ja-Bots: Start HIGH = correr, Start LOW = parar (ver carrito_pid.py).
-# En la PCB, Start va a GPIO14. El pin Stop (GPIO12 en la PCB) NO se usa:
-# GPIO12 en HIGH al encender provoca el bucle de reinicio.
-# OJO: el módulo saca ~5 V; poner divisor 10k/20k antes de GPIO14.
+# Ja-Bots (VCC - GND - Start - Stop). Conexión: + -> 5 V, - -> GND común,
+# Start -> GPIO14, Stop -> GPIO13 (cableado a mano, ya no GPIO12: GPIO12 en
+# HIGH al encender provocaba el bucle de reinicio).
+#   Estado               Start  LED
+#   Inicial (encender)    LOW   apagado
+#   Tras pulsar START     HIGH  fijo        (¡se guarda en EEPROM!)
+#   Tras pulsar STOP      LOW   parpadea    (vuelve a inicial al apagar/encender)
+# El pin Stop ya está en HIGH en el estado inicial, así que NO sirve para
+# decidir: se usa SOLO Start (HIGH = correr, LOW = parar). Stop solo se imprime.
+# OJO: el módulo saca ~5 V y el ESP32 solo tolera 3.3 V: medir Start/Stop con
+# multímetro; si pasan de 3.3 V, poner divisor 10k/20k.
 # Con USAR_MODULO_INICIO = False el carro arranca tras una cuenta atrás.
-USAR_MODULO_INICIO = False
+USAR_MODULO_INICIO = True
 pin_start = Pin(14, Pin.IN, Pin.PULL_DOWN)
+pin_stop = Pin(13, Pin.IN, Pin.PULL_DOWN)
 CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
 
 # ==========================================
@@ -243,10 +251,11 @@ def esperar_inicio():
         print("¡Módulo ya en START al encender! Pulsa STOP y reinicia el robot.")
         while True:
             sleep_ms(500)
-    print("Listo. Esperando START del mando...")
+    print("Listo (Start=%d Stop=%d). Esperando START del mando..."
+          % (pin_start.value(), pin_stop.value()))
     while not (pin_start.value() == 1 and senal_estable(pin_start, 1)):
         sleep_ms(5)
-    print("START recibido")
+    print("START recibido (Stop=%d)" % pin_stop.value())
 
 
 def debe_parar():
@@ -268,7 +277,8 @@ def correr():
         t_inicio = ticks_ms()
 
         if debe_parar():
-            print("STOP recibido: motores detenidos. Reinicia para correr otra vez.")
+            print("STOP recibido (Stop=%d): motores detenidos. "
+                  "Reinicia para correr otra vez." % pin_stop.value())
             break
 
         lecturas = leer_sensores()
