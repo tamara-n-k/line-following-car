@@ -1,14 +1,15 @@
 from machine import Pin, PWM, ADC
 from time import sleep_ms, ticks_ms, ticks_diff
+from array import array
 
 # ==========================================
 # CARRITO SEGUIDOR DE LÍNEA CON PID  ·  HY-S301 + TB6612FNG
 # ==========================================
 # Pines según la PCB (docs/schematic.jpeg / docs/carrito_esquema.svg).
 #
-# Se calcula la POSICIÓN de la línea (0 ... 7000) y un PID corrige la
-# diferencia de velocidad entre las ruedas:
-#   error = posición - 3500         (negativo = línea a la izquierda)
+# Se calcula la POSICIÓN de la línea (0 ... 5000 con 6 sensores) y un PID
+# corrige la diferencia de velocidad entre las ruedas:
+#   error = posición - 2500         (negativo = línea a la izquierda)
 #   corrección = Kp*e + Ki*∑e + Kd*Δe
 #   motor izq = BASE + corrección
 #   motor der = BASE - corrección
@@ -24,7 +25,13 @@ from time import sleep_ms, ticks_ms, ticks_diff
 # ==========================================
 # 1. SENSOR HY-S301 (salidas analógicas, negro = tensión alta)
 # ==========================================
-pines_sensor = [39, 34, 35, 32, 33, 25, 26, 27]   # sensor 1 ... sensor 8
+# Solo los 6 sensores centrales (D2..D7), todos en ADC1. GPIO25/26/27 (ADC2)
+# leían ~700 sobre blanco (prueba de intercambio: el fallo sigue al pin), y
+# D1 / D8 quedan sin conectar.
+#   canal:  1    2    3    4    5    6
+#   sensor: D2   D3   D4   D5   D6   D7
+#   GPIO:   34   35   32   33   39   36
+pines_sensor = [34, 35, 32, 33, 39, 36]
 N = len(pines_sensor)
 adcs = []
 for p in pines_sensor:
@@ -89,16 +96,18 @@ CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
 # ==========================================
 # 4. PARÁMETROS DEL PID  (ajustar aquí)
 # ==========================================
-VEL_BASE = 50       # velocidad en recta (0..100)
+VEL_BASE = 70      # velocidad en recta (0..100)
 VEL_MAX = 100       # límite de cada motor
-KP = 0.03           # 3500 de error * 0.03 = 105 de corrección (0.04 = zigzag)
+KP = 0.03          # 2500 de error * 0.03 = 75 de corrección (0.04 = zigzag)
 FRENO_CURVA = 0.5   # 0 = sin frenar; 0.5 = a mitad de velocidad con la
                     # línea en el sensor del extremo (subir si se sale)
 KI = 0.0            # empezar en 0; subir poco (ej. 0.0001) si hay error fijo
-KD = 0.25           # amortigua el zigzag y reacciona antes al entrar en curva
+KD = 0.12           # amortigua el zigzag y reacciona antes al entrar en curva
 INTEGRAL_MAX = 20000  # anti-windup: límite del término acumulado
 PERIODO_MS = 10     # periodo fijo del lazo de control
 VEL_BUSQUEDA = 45   # giro sobre sí mismo cuando se pierde la línea
+
+CENTRO = (N - 1) * 1000 // 2   # 2500 con 6 sensores
 
 CENTRO = (N - 1) * 1000 // 2   # 3500 con 8 sensores
 
@@ -123,8 +132,8 @@ ultima_posicion = CENTRO
 
 def leer_posicion(valores):
     """
-    Promedio ponderado: 0 = línea bajo el sensor 1 (izquierda),
-    7000 = bajo el sensor 8 (derecha). Devuelve (posicion, hay_linea).
+    Promedio ponderado: 0 = línea bajo el canal 1 (izquierda),
+    (N-1)*1000 = bajo el último canal (derecha). Devuelve (posicion, hay_linea).
     Si se pierde la línea, devuelve el extremo por donde se perdió.
     """
     global ultima_posicion
