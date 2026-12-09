@@ -39,11 +39,13 @@ for p in pines_sensor:
     a.atten(ADC.ATTN_11DB)     # rango 0 - ~3.1 V
     adcs.append(a)
 
-# Calibración en la pista real, sensor montado en el carro (5 V, ~2 mm)
-cal_blanco = [315, 301, 302, 321, 301, 300, 305, 293]
-cal_negro = [3134, 3134, 3134, 3134, 3134, 3122, 3122, 3122]
+# Calibración en la pista real, sensor montado en el carro (5 V, ~2 mm).
+# Calibración 2026-12-09 (6 sensores, montado, pista real). OJO: D2..D6 dan
+# ~2 V sobre blanco (antes ~0.3 V); solo D7 está normal -> revisar.
+cal_blanco = [2395, 851, 2295, 1960, 1904, 1817]
+cal_negro = [3134, 1426, 3134, 3134, 3134, 3134]
 
-# Si el sensor 1 (GPIO39) está a la DERECHA del carro, poner True.
+# Si el canal 1 (D2, GPIO34) está a la DERECHA del carro, poner True.
 INVERTIR_SENSORES = False
 
 # Un sensor por encima de este valor (0..1000) cuenta como "sobre la línea".
