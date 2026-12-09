@@ -59,9 +59,9 @@ pwmb = PWM(Pin(19), freq=1000, duty=0)
 stby = Pin(23, Pin.OUT, value=0)    # apagado hasta que arranque la carrera
 
 MOTOR_A_ES_IZQUIERDO = True   # False si el motor A (P4) es la rueda derecha
-# Chasis nuevo: los motores van montados al revés -> ambos invertidos.
+# Chasis nuevo: solo el motor izquierdo va montado al revés.
 INVERTIR_IZQ = True           # True si la rueda izquierda gira al revés
-INVERTIR_DER = True           # True si la rueda derecha gira al revés
+INVERTIR_DER = False          # True si la rueda derecha gira al revés
 VELOCIDAD = 0.6               # factor global de pruebas (1.0 = máxima)
 
 PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
@@ -76,16 +76,18 @@ PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
 # Con USAR_MODULO_INICIO = False el carro arranca tras una cuenta atrás.
 USAR_MODULO_INICIO = False
 pin_start = Pin(14, Pin.IN, Pin.PULL_DOWN)
-CUENTA_ATRAS_S = 3
+CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
 
 # ==========================================
 # 4. PARÁMETROS DEL PID  (ajustar aquí)
 # ==========================================
 VEL_BASE = 50       # velocidad en recta (0..100)
 VEL_MAX = 100       # límite de cada motor
-KP = 0.02           # 3500 de error * 0.02 = 70 de corrección
+KP = 0.03           # 3500 de error * 0.03 = 105 de corrección (0.04 = zigzag)
+FRENO_CURVA = 0.5   # 0 = sin frenar; 0.5 = a mitad de velocidad con la
+                    # línea en el sensor del extremo (subir si se sale)
 KI = 0.0            # empezar en 0; subir poco (ej. 0.0001) si hay error fijo
-KD = 0.15           # amortigua el zigzag
+KD = 0.25           # amortigua el zigzag y reacciona antes al entrar en curva
 INTEGRAL_MAX = 20000  # anti-windup: límite del término acumulado
 PERIODO_MS = 10     # periodo fijo del lazo de control
 VEL_BUSQUEDA = 45   # giro sobre sí mismo cuando se pierde la línea
@@ -275,8 +277,20 @@ def correr():
         if hay_linea:
             error = posicion - CENTRO          # negativo = línea a la izquierda
             correccion = pid.calcular(error)
-            izq = limitar(VEL_BASE + correccion, -VEL_MAX, VEL_MAX)
-            der = limitar(VEL_BASE - correccion, -VEL_MAX, VEL_MAX)
+            # Frenar en las curvas: cuanto más lejos está la línea del
+            # centro, menor es la velocidad base.
+            base = VEL_BASE * (1 - FRENO_CURVA * abs(error) / CENTRO)
+            izq = base + correccion
+            der = base - correccion
+            # Si una rueda pasa de VEL_MAX, bajar las DOS lo mismo: así se
+            # conserva la diferencia entre ruedas (= el giro) en vez de
+            # recortarla.
+            exceso = max(izq, der) - VEL_MAX
+            if exceso > 0:
+                izq -= exceso
+                der -= exceso
+            izq = limitar(izq, -VEL_MAX, VEL_MAX)
+            der = limitar(der, -VEL_MAX, VEL_MAX)
         else:
             # Línea perdida: girar sobre sí mismo hacia donde se fue
             pid.reset()
