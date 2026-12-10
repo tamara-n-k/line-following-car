@@ -40,9 +40,9 @@ for p in pines_sensor:
     adcs.append(a)
 
 # Calibración en la pista real, sensor montado en el carro (5 V, ~2 mm).
-# Calibración 2026-12-10 (6 sensores, montado, pista real, batería + USB).
-# Blanco ~1.7-2.1 V (el primer sensor daba ~0.3 V): contraste ~1.1-1.5 V.
-cal_blanco = [2063, 1933, 1999, 1676, 1745, 1710]
+# Calibración 2026-12-10, pista nueva. Blanco 1.9-2.4 V, contraste solo
+# 0.7-1.3 V; D2 (izq.) el peor -> revisar altura/inclinación y pin IR.
+cal_blanco = [2439, 2277, 2204, 1939, 1932, 1865]
 cal_negro = [3134, 3134, 3134, 3134, 3134, 3134]
 
 # Si el canal 1 (D2, GPIO34) está a la DERECHA del carro, poner True.
@@ -71,7 +71,7 @@ MOTOR_A_ES_IZQUIERDO = True   # False si el motor A (P4) es la rueda derecha
 # Chasis nuevo: solo el motor izquierdo va montado al revés.
 INVERTIR_IZQ = True           # True si la rueda izquierda gira al revés
 INVERTIR_DER = False          # True si la rueda derecha gira al revés
-VELOCIDAD = 1.0               # factor global de pruebas (1.0 = máxima)
+VELOCIDAD = 0.7              # factor global de pruebas (1.0 = máxima)
 
 PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
 
@@ -90,7 +90,7 @@ PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
 # OJO: el módulo saca ~5 V y el ESP32 solo tolera 3.3 V: medir Start/Stop con
 # multímetro; si pasan de 3.3 V, poner divisor 10k/20k.
 # Con USAR_MODULO_INICIO = False el carro arranca tras una cuenta atrás.
-USAR_MODULO_INICIO = True
+USAR_MODULO_INICIO = False
 pin_start = Pin(14, Pin.IN, Pin.PULL_DOWN)
 pin_stop = Pin(13, Pin.IN, Pin.PULL_DOWN)
 CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
@@ -101,13 +101,16 @@ CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
 VEL_BASE = 100      # velocidad en recta (0..100)
 VEL_MAX = 100       # límite de cada motor
 KP = 0.03          # 2500 de error * 0.03 = 75 de corrección (0.04 = zigzag)
-FRENO_CURVA = 0.5   # 0 = sin frenar; 0.5 = a mitad de velocidad con la
+FRENO_CURVA = 0.6   # 0 = sin frenar; 0.5 = a mitad de velocidad con la
                     # línea en el sensor del extremo (subir si se sale)
 KI = 0.0            # empezar en 0; subir poco (ej. 0.0001) si hay error fijo
 KD = 0.12           # amortigua el zigzag y reacciona antes al entrar en curva
 INTEGRAL_MAX = 20000  # anti-windup: límite del término acumulado
 PERIODO_MS = 10     # periodo fijo del lazo de control
 VEL_BUSQUEDA = 45   # giro sobre sí mismo cuando se pierde la línea
+# Línea perdida: buscar por el lado del sensor EXTREMO (D2/D7) que la vio por
+# última vez (mejor en esquinas cerradas). False = como antes (por el promedio).
+BUSQUEDA_POR_EXTREMOS = True
 
 CENTRO = (N - 1) * 1000 // 2   # 2500 con 6 sensores
 
@@ -144,6 +147,7 @@ def leer_sensores():
 
 
 ultima_posicion = CENTRO
+ultimo_lado = 0      # -1 = la línea se vio por última vez en el extremo izq., 1 = der.
 
 
 def leer_posicion(valores):
@@ -152,7 +156,7 @@ def leer_posicion(valores):
     (N-1)*1000 = bajo el último canal (derecha). Devuelve (posicion, hay_linea).
     Si se pierde la línea, devuelve el extremo por donde se perdió.
     """
-    global ultima_posicion
+    global ultima_posicion, ultimo_lado
     hay_linea = False
     suma = 0
     peso = 0
@@ -162,11 +166,25 @@ def leer_posicion(valores):
         if v > UMBRAL_RUIDO:
             suma += v * i * 1000
             peso += v
+    # Recordar por qué extremo se ve la línea (solo si se ve por UNO de los
+    # dos): en curvas cerradas la línea sale por ahí, aunque el promedio
+    # todavía esté cerca del centro.
+    izq_ve = valores[0] > UMBRAL_LINEA
+    der_ve = valores[-1] > UMBRAL_LINEA
+    if izq_ve and not der_ve:
+        ultimo_lado = -1
+    elif der_ve and not izq_ve:
+        ultimo_lado = 1
     if not hay_linea:
-        if ultima_posicion < CENTRO:
-            return 0, False
-        return (N - 1) * 1000, False
+        if BUSQUEDA_POR_EXTREMOS and ultimo_lado:
+            izquierda = ultimo_lado < 0
+        else:
+            izquierda = ultima_posicion < CENTRO
+        return (0 if izquierda else (N - 1) * 1000), False
     ultima_posicion = suma // peso
+    # Línea de vuelta en el centro (y ningún extremo la ve): olvidar el extremo
+    if not izq_ve and not der_ve and abs(ultima_posicion - CENTRO) < 1000:
+        ultimo_lado = 0
     return ultima_posicion, True
 
 # ==========================================
