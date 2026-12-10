@@ -40,10 +40,10 @@ for p in pines_sensor:
     adcs.append(a)
 
 # Calibración en la pista real, sensor montado en el carro (5 V, ~2 mm).
-# Calibración 2026-12-09 (6 sensores, montado, pista real). OJO: D2..D6 dan
-# ~2 V sobre blanco (antes ~0.3 V); solo D7 está normal -> revisar.
-cal_blanco = [2395, 851, 2295, 1960, 1904, 1817]
-cal_negro = [3134, 1426, 3134, 3134, 3134, 3134]
+# Calibración 2026-12-10 (6 sensores, montado, pista real, batería + USB).
+# Blanco ~1.7-2.1 V (el primer sensor daba ~0.3 V): contraste ~1.1-1.5 V.
+cal_blanco = [2063, 1933, 1999, 1676, 1745, 1710]
+cal_negro = [3134, 3134, 3134, 3134, 3134, 3134]
 
 # Si el canal 1 (D2, GPIO34) está a la DERECHA del carro, poner True.
 INVERTIR_SENSORES = False
@@ -71,7 +71,7 @@ MOTOR_A_ES_IZQUIERDO = True   # False si el motor A (P4) es la rueda derecha
 # Chasis nuevo: solo el motor izquierdo va montado al revés.
 INVERTIR_IZQ = True           # True si la rueda izquierda gira al revés
 INVERTIR_DER = False          # True si la rueda derecha gira al revés
-VELOCIDAD = 0.6               # factor global de pruebas (1.0 = máxima)
+VELOCIDAD = 1.0               # factor global de pruebas (1.0 = máxima)
 
 PRUEBA_MOTORES = False        # True: solo prueba las ruedas y termina
 
@@ -98,7 +98,7 @@ CUENTA_ATRAS_S = 5          # segundos de cuenta atrás sin módulo de inicio
 # ==========================================
 # 4. PARÁMETROS DEL PID  (ajustar aquí)
 # ==========================================
-VEL_BASE = 70      # velocidad en recta (0..100)
+VEL_BASE = 100      # velocidad en recta (0..100)
 VEL_MAX = 100       # límite de cada motor
 KP = 0.03          # 2500 de error * 0.03 = 75 de corrección (0.04 = zigzag)
 FRENO_CURVA = 0.5   # 0 = sin frenar; 0.5 = a mitad de velocidad con la
@@ -111,11 +111,18 @@ VEL_BUSQUEDA = 45   # giro sobre sí mismo cuando se pierde la línea
 
 CENTRO = (N - 1) * 1000 // 2   # 2500 con 6 sensores
 
-# Caja negra: guarda en RAM las últimas muestras de la carrera y, al parar
-# (STOP del mando o Ctrl-C), las escribe en el ESP32 como CSV.
-# Descargar después con:  mpremote cp :registro.csv .
+# Caja negra: guarda en RAM las últimas muestras de la carrera y, al parar,
+# las escribe en el ESP32 como CSV. Se para (y se guarda) con:
+#   - STOP del mando (si USAR_MODULO_INICIO = True)
+#   - Ctrl-C por USB
+#   - LEVANTAR el carro: todos los sensores en negro PARAR_LEVANTADO_MS
+#   - línea perdida más de PARAR_PERDIDA_MS seguidos (se salió de la pista)
+# Funciona igual con USAR_MODULO_INICIO = False. Tras parar, esperar ~2 s
+# antes de apagar (está escribiendo). Descargar con:  mpremote cp :registro.csv .
 # Cada carrera sobrescribe el archivo anterior.
 REGISTRO = True
+PARAR_LEVANTADO_MS = 300   # 0 = desactivado
+PARAR_PERDIDA_MS = 3000    # 0 = desactivado
 REG_CADA = 2           # 1 muestra cada 2 lazos = cada 20 ms
 REG_MUESTRAS = 1000    # 1000 * 20 ms = los últimos 20 s
 REG_ARCHIVO = "registro.csv"
@@ -337,6 +344,8 @@ def correr():
     stby.value(1)
     contador = 0
     izq = der = 0
+    t_negro = None       # desde cuándo están TODOS los sensores en negro
+    t_perdida = None     # desde cuándo no se ve la línea
     while True:
         t_inicio = ticks_ms()
 
@@ -347,6 +356,24 @@ def correr():
 
         lecturas = leer_sensores()
         posicion, hay_linea = leer_posicion(lecturas)
+
+        # Parar solo (sin mando): carro levantado o fuera de la pista
+        if PARAR_LEVANTADO_MS and min(lecturas) > UMBRAL_LINEA:
+            if t_negro is None:
+                t_negro = t_inicio
+            elif ticks_diff(t_inicio, t_negro) > PARAR_LEVANTADO_MS:
+                print("Todos los sensores en negro (¿carro levantado?): parando.")
+                break
+        else:
+            t_negro = None
+        if PARAR_PERDIDA_MS and not hay_linea:
+            if t_perdida is None:
+                t_perdida = t_inicio
+            elif ticks_diff(t_inicio, t_perdida) > PARAR_PERDIDA_MS:
+                print("Línea perdida más de %d ms: parando." % PARAR_PERDIDA_MS)
+                break
+        else:
+            t_perdida = None
 
         if hay_linea:
             error = posicion - CENTRO          # negativo = línea a la izquierda
