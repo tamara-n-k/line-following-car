@@ -3,6 +3,15 @@
 Código MicroPython para ESP32 de la asignatura de Microcontroladores:
 ejercicios de clase, Reto 1, Reto 2 y el Reto Final (carrito seguidor de
 línea para la MICROS-RACE).
+## Demo
+
+El carrito del Reto Final recorriendo la pista de la MICROS-RACE
+(10 de diciembre de 2026):
+
+
+
+https://github.com/user-attachments/assets/62b24235-0dc5-4726-8c46-9f6c2b55b9f4
+
 
 ## Estructura
 
